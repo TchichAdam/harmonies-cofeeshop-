@@ -1,0 +1,235 @@
+/* ==============================
+   1. NAVBAR & BASE (Nouveau)
+   ============================== */
+html {
+    scrollbar-gutter: stable;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    padding-top: 100px !important; /* Pour ne pas cacher le titre */
+    font-family: 'Poppins', sans-serif;
+    background: #F5F0E1; /* On garde le fond beige pour le panier, c'est plus lisible */
+}
+
+/* Navbar Fixe */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10, 26, 58, 0.95);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+}
+
+.navbar .logo {
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 18px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: #d4af37;
+    left: 0;
+    bottom: -4px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* HEADER VIDEO */
+.blog-header {
+  position: relative;
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+}
+
+.header-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  filter: brightness(0.5);
+}
+
+.header-content {
+  position: relative;
+  z-index: 1;
+}
+
+.header-content h1 {
+  font-size: 48px;
+  margin-bottom: 10px;
+  color: #5C3A21;
+  /* marron pour le titre */
+}
+
+.header-content p {
+  font-size: 20px;
+  color: #5C3A21;
+  /* marron pour le sous-titre */
+}
+
+/* ENGAGEMENTS */
+.engagements {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.engagements h2 {
+  font-size: 32px;
+  margin-bottom: 30px;
+  color: #0a1a3a;
+}
+
+.engagement-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.engagement-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+}
+
+.engagement-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.engagement-card .icon {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.engagement-card h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: #0a1a3a;
+}
+
+.engagement-card p {
+  font-size: 16px;
+  color: #555;
+}
+
+/* ARTICLES */
+.blog-articles {
+  padding: 50px 20px;
+}
+
+.blog-articles h2 {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 30px;
+  color: #0a1a3a;
+}
+
+.articles-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+}
+
+.article-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+  position: relative;
+}
+
+.article-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.article-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: 0.3s;
+}
+
+.article-card:hover img {
+  transform: scale(1.05);
+}
+
+.article-card .article-content {
+  padding: 15px;
+}
+
+.article-card .article-content h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: #0a1a3a;
+}
+
+.article-card .article-content p {
+  font-size: 15px;
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #d4af37;
+  color: white;
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px) {
+  .header-content h1 {
+    font-size: 36px;
+  }
+
+  .engagement-card h3 {
+    font-size: 18px;
+  }
+}
